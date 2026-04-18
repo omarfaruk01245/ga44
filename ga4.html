@@ -1,0 +1,79 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo E-commerce (GA4 + GTM Practice)</title>
+  <script>
+    // GTM Container (replace with your ID)
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-XXXX');
+  </script>
+  <style>
+    body { font-family: Arial; margin: 0; }
+    header { background: #333; color: #fff; padding: 10px; text-align: center; }
+    .products { display: flex; gap: 20px; padding: 20px; }
+    .card { border: 1px solid #ccc; padding: 10px; width: 200px; }
+    button { padding: 5px 10px; cursor: pointer; }
+    form { padding: 20px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Demo Shop</h1>
+</header>
+
+<section class="products">
+  <div class="card">
+    <h3>Product A</h3>
+    <p>Price: $10</p>
+    <button onclick="addToCart('Product A', 10)">Add to Cart</button>
+  </div>
+
+  <div class="card">
+    <h3>Product B</h3>
+    <p>Price: $20</p>
+    <button onclick="addToCart('Product B', 20)">Add to Cart</button>
+  </div>
+</section>
+
+<section>
+  <h2 style="padding-left:20px">Contact Form</h2>
+  <form onsubmit="submitForm(event)">
+    <input type="text" placeholder="Name" required><br><br>
+    <input type="email" placeholder="Email" required><br><br>
+    <textarea placeholder="Message"></textarea><br><br>
+    <button type="submit">Submit</button>
+  </form>
+</section>
+
+<script>
+  window.dataLayer = window.dataLayer || [];
+
+  function addToCart(name, price) {
+    dataLayer.push({
+      event: 'add_to_cart',
+      ecommerce: {
+        items: [{ item_name: name, price: price }]
+      }
+    });
+    alert(name + ' added to cart');
+  }
+
+  function submitForm(e) {
+    e.preventDefault();
+    dataLayer.push({
+      event: 'contact_form_submit'
+    });
+    alert('Form Submitted');
+  }
+</script>
+
+</body>
+</html>
